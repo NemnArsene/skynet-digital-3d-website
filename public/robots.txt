@@ -1,0 +1,15 @@
+# Robots.txt for Skynet Digital
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_next/
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Host & Sitemap
+Host: https://skynet-digital-3d-website.vercel.app/
+Sitemap: https://skynet-digital-3d-website.vercel.app/sitemap.xml

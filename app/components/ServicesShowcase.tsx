@@ -355,52 +355,6 @@ export default function ServicesShowcase({
         })}
       </div>
 
-      {/* Bottom Interactive Services Strip / Carousel (Dégagé du menu mobile en bas) */}
-      <div className="w-full flex flex-col items-center gap-3 pb-24 sm:pb-8 pointer-events-auto">
-        <div className="w-full max-w-5xl rounded-3xl bg-[#0f121d]/90 backdrop-blur-2xl border border-white/20 p-2.5 sm:p-3 shadow-[0_20px_60px_rgba(0,0,0,0.85)] flex flex-col md:flex-row items-center justify-between gap-3">
-          
-          {/* Services Horizontal Scroll / Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto py-1 px-1 scrollbar-none">
-            {SERVICES_DATA.map((service, idx) => {
-              const isSelected = hoveredServiceId === service.id || mobileIndex === idx;
-              return (
-                <button
-                  key={service.id}
-                  onClick={() => {
-                    setMobileIndex(idx);
-                    setActiveService(service);
-                  }}
-                  onMouseEnter={() => setHoveredServiceId(service.id)}
-                  onMouseLeave={() => setHoveredServiceId(null)}
-                  className={`group shrink-0 inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-2xl text-xs font-medium transition-all duration-300 ${
-                    isSelected
-                      ? "bg-gradient-to-r from-[#b13257] to-[#78377e] text-white shadow-lg scale-105"
-                      : "bg-white/[0.06] hover:bg-white/[0.12] text-white/80 hover:text-white border border-white/10"
-                  }`}
-                >
-                  <span className="font-mono text-[10px] opacity-75 font-bold">
-                    {service.number}
-                  </span>
-                  <div className="w-4 h-4 text-white/80 group-hover:text-white">
-                    {renderIcon(service.iconName, "w-3.5 h-3.5")}
-                  </div>
-                  <span className="tracking-tight">{service.shortTitle}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Quick CTA button */}
-          <button
-            onClick={() => onRequestQuote("Projet Global Skynet Digital")}
-            className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#ff6b35] via-[#b13257] to-[#78377e] text-white font-semibold text-xs shadow-lg hover:scale-105 transition-transform"
-          >
-            <span>Démarrer un projet</span>
-            <IconArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      </div>
-
       {/* Service Detail Modal */}
       <ServiceDetailModal
         service={activeService}
