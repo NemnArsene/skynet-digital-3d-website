@@ -83,6 +83,8 @@ export const metadata: Metadata = {
   },
 };
 
+import ClientExtensionGuard from "./components/ClientExtensionGuard";
+
 export default function RootLayout({
   children,
 }: {
@@ -105,6 +107,7 @@ export default function RootLayout({
         className="min-h-full flex flex-col bg-[#07060b] text-[#f1f3f9] selection:bg-[#b13257]/40 selection:text-white"
         suppressHydrationWarning
       >
+        <ClientExtensionGuard />
         {children}
       </body>
     </html>

@@ -66,11 +66,6 @@ const LazyContact = dynamic(() => import("./ContactSection"), {
   ssr: false,
 });
 
-const LazyFooter = dynamic(() => import("./Footer"), {
-  loading: () => null,
-  ssr: false,
-});
-
 interface ExpertisesHeroSlideProps {
   progress: number;
   isOpen?: boolean;
@@ -213,7 +208,13 @@ export default function ExpertisesHeroSlide({
       {/* ======================================================== */}
       {/* 2. CONTENU DU SLIDE RECTANGULAIRE & ÉTENDU SUR TOUTE LA PAGE */}
       {/* ======================================================== */}
-      <div className="flex-1 overflow-y-auto overflow-x-hidden scroll-smooth selection:bg-[#b13257]/20 selection:text-[#0f172a] p-3 sm:p-6 lg:p-8">
+      <div
+        className={`flex-1 ${
+          activeSiteSection === "realisations"
+            ? "p-0 flex flex-col h-full overflow-hidden"
+            : "overflow-y-auto overflow-x-hidden scroll-smooth p-3 sm:p-6 lg:p-8"
+        } selection:bg-[#b13257]/20 selection:text-[#0f172a]`}
+      >
 
         {/* ======================================================== */}
         {/* VUE 1 : SECTION EXPERTISES (Charte Skynet & Grand Rectangle) */}
@@ -590,7 +591,7 @@ export default function ExpertisesHeroSlide({
         {/* VUE 2 : PORTFOLIO & RÉALISATIONS 3D                      */}
         {/* ======================================================== */}
         {activeSiteSection === "realisations" && (
-          <div className="w-full max-w-[1560px] mx-auto px-2 sm:px-4">
+          <div className="w-full h-full flex-1 flex flex-col min-h-0">
             <LazyPortfolio />
           </div>
         )}
@@ -621,11 +622,6 @@ export default function ExpertisesHeroSlide({
             <LazyContact />
           </div>
         )}
-
-        {/* FOOTER OFFICIEL DU SITE DANS LE SLIDE */}
-        <div className="mt-12 pt-8 border-t border-slate-200 max-w-[1560px] mx-auto">
-          <LazyFooter />
-        </div>
 
       </div>
 

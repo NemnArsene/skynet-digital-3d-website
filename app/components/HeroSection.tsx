@@ -438,6 +438,35 @@ function HeroContent() {
           if (input) input.focus();
         }}
         onOpenExpertises={() => setIsShowreelOpen(true)}
+        activeTab={
+          // Mapper activeNavTab → IDs des onglets du MobileBottomNav
+          activeNavTab === "realisations" ? "creations"
+          : activeNavTab === "home" ? "home"
+          : activeNavTab === "contact" ? "contact"
+          : activeNavTab === "services" || activeNavTab === "formations" || activeNavTab === "agence"
+            ? "services"
+            : "home"
+        }
+        onSelectNavTab={(tabId) => {
+          if (tabId === "home") {
+            setActiveNav("home");
+            setActiveNavTab("home");
+            setIsSlideOpen(false);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else if (tabId === "services") {
+            setActiveNav("expertises");
+            setActiveNavTab("services");
+            setIsSlideOpen(true);
+          } else if (tabId === "creations") {
+            setActiveNav("realisations");
+            setActiveNavTab("realisations");
+            setIsSlideOpen(true);
+          } else if (tabId === "contact") {
+            setActiveNav("contact");
+            setActiveNavTab("contact");
+            setIsSlideOpen(true);
+          }
+        }}
       />
 
       {/* Modales Interactives */}

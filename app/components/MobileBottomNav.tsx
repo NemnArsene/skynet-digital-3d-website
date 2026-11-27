@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import {
   IconHome,
   IconGrid,
@@ -12,29 +12,33 @@ import {
 interface MobileBottomNavProps {
   onOpenProjectInput?: () => void;
   onOpenExpertises?: () => void;
+  /** Tab actif passé par le parent (synchronisé avec activeNavTab de HeroSection) */
+  activeTab?: string;
+  /** Callback appelé quand l'utilisateur clique sur un onglet */
+  onSelectNavTab?: (tabId: string) => void;
 }
 
 export default function MobileBottomNav({
   onOpenProjectInput,
   onOpenExpertises,
+  activeTab: activeTabProp,
+  onSelectNavTab,
 }: MobileBottomNavProps) {
-  const [activeTab, setActiveTab] = useState<string>("home");
+  // Utilise la prop contrôlée si fournie, sinon "home" comme défaut
+  const activeTab = activeTabProp ?? "home";
 
   const handleTabClick = (tabId: string) => {
-    setActiveTab(tabId);
+    // Informe le parent en priorité
+    onSelectNavTab?.(tabId);
+
     if (tabId === "home") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (tabId === "services") {
-      const el = document.getElementById("services");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-      else if (onOpenExpertises) onOpenExpertises();
+      onOpenExpertises?.();
     } else if (tabId === "creations") {
-      const el = document.getElementById("realisations");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
+      // Sera géré par le parent via onSelectNavTab → activeNavTab → ExpertisesHeroSlide
     } else if (tabId === "contact") {
-      const el = document.getElementById("contact");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-      else if (onOpenProjectInput) onOpenProjectInput();
+      onOpenProjectInput?.();
     }
   };
 
