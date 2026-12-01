@@ -4,26 +4,14 @@ import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import {
-  IconChart,
-  IconFileText,
-  IconVideo,
-  IconGlobe,
-  IconSmartphone,
-  IconBot,
-  IconShare,
   IconArrowRight,
   IconCheck,
   IconPhone,
-  IconSparkles,
-  IconLayers,
-  IconBuilding,
-  IconMessage,
   IconChevronLeft,
   IconChevronRight,
   IconClose,
   IconEye,
   IconMaximize,
-  IconPlay,
 } from "./Icons";
 import { AGENCY_SERVICES } from "./ServicesSection";
 
@@ -209,11 +197,10 @@ export default function ExpertisesHeroSlide({
       {/* 2. CONTENU DU SLIDE RECTANGULAIRE & ÉTENDU SUR TOUTE LA PAGE */}
       {/* ======================================================== */}
       <div
-        className={`flex-1 ${
-          activeSiteSection === "realisations"
+        className={`flex-1 ${activeSiteSection === "realisations"
             ? "p-0 flex flex-col h-full overflow-hidden"
             : "overflow-y-auto overflow-x-hidden scroll-smooth p-3 sm:p-6 lg:p-8"
-        } selection:bg-[#b13257]/20 selection:text-[#0f172a]`}
+          } selection:bg-[#b13257]/20 selection:text-[#0f172a]`}
       >
 
         {/* ======================================================== */}
@@ -291,8 +278,8 @@ export default function ExpertisesHeroSlide({
                                 onClick={() => setActiveServiceId(s.id)}
                                 aria-label={`Aller au pôle ${s.num}`}
                                 className={`transition-all duration-300 rounded-full cursor-pointer ${isCurrent
-                                    ? "w-5 sm:w-6 h-2 bg-gradient-to-r from-[#b13257] to-[#78377e] shadow-xs"
-                                    : "w-2 h-2 bg-slate-300 hover:bg-slate-400"
+                                  ? "w-5 sm:w-6 h-2 bg-gradient-to-r from-[#b13257] to-[#78377e] shadow-xs"
+                                  : "w-2 h-2 bg-slate-300 hover:bg-slate-400"
                                   }`}
                                 title={`Pôle ${s.num} : ${s.title}`}
                               />
@@ -439,8 +426,8 @@ export default function ExpertisesHeroSlide({
                             {activeService.id === 7
                               ? "Vidéo Community Management"
                               : activeService.id === 3
-                              ? "Motion Design 3D"
-                              : "Vidéo Réalisation"}
+                                ? "Motion Design 3D"
+                                : "Vidéo Réalisation"}
                           </span>
                         </div>
 
@@ -538,8 +525,8 @@ export default function ExpertisesHeroSlide({
                       type="button"
                       onClick={() => setActiveServiceId(s.id)}
                       className={`p-4 sm:p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between gap-3 ${isCurrent
-                          ? "bg-white border-[#b13257] shadow-md ring-2 ring-[#b13257]/20 scale-[1.01]"
-                          : "bg-slate-50/80 hover:bg-white border-slate-200/90 hover:border-slate-300 hover:shadow-xs"
+                        ? "bg-white border-[#b13257] shadow-md ring-2 ring-[#b13257]/20 scale-[1.01]"
+                        : "bg-slate-50/80 hover:bg-white border-slate-200/90 hover:border-slate-300 hover:shadow-xs"
                         }`}
                     >
                       <div>
@@ -552,8 +539,8 @@ export default function ExpertisesHeroSlide({
                           </span>
                           <div
                             className={`w-7 h-7 rounded-xl flex items-center justify-center ${isCurrent
-                                ? "bg-gradient-to-tr from-[#b13257] to-[#78377e] text-white"
-                                : "bg-slate-200/60 text-[#64748b]"
+                              ? "bg-gradient-to-tr from-[#b13257] to-[#78377e] text-white"
+                              : "bg-slate-200/60 text-[#64748b]"
                               }`}
                           >
                             <Icon className="w-4 h-4" />
@@ -571,8 +558,8 @@ export default function ExpertisesHeroSlide({
 
                       <div
                         className={`pt-2.5 border-t flex items-center justify-between text-xs font-semibold ${isCurrent
-                            ? "border-slate-100 text-[#b13257]"
-                            : "border-slate-200/60 text-[#64748b]"
+                          ? "border-slate-100 text-[#b13257]"
+                          : "border-slate-200/60 text-[#64748b]"
                           }`}
                       >
                         <span>{isCurrent ? "Pôle sélectionné" : "Consulter ce pôle"}</span>

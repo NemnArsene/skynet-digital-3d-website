@@ -11,7 +11,6 @@ import {
   IconShare,
   IconArrowRight,
   IconCheck,
-  IconSparkles,
 } from "./Icons";
 import SectionTitleSlide from "./SectionTitleSlide";
 

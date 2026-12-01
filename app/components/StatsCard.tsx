@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { IconBuilding, IconUsers, IconGlobe } from "./Icons";
 
 export default function StatsCard() {
@@ -29,9 +28,8 @@ export default function StatsCard() {
         return (
           <div
             key={idx}
-            className={`flex-1 flex flex-col items-start ${
-              idx !== 0 ? "border-l border-slate-200/50 pl-2.5 sm:pl-3.5" : ""
-            }`}
+            className={`flex-1 flex flex-col items-start ${idx !== 0 ? "border-l border-slate-200/50 pl-2.5 sm:pl-3.5" : ""
+              }`}
           >
             {/* Icône flottante compacte */}
             <div className="text-[#0f172a] hover:text-[#b13257] transition-colors mb-1">

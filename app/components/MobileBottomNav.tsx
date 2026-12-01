@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import {
   IconHome,
   IconGrid,
@@ -51,11 +50,10 @@ export default function MobileBottomNav({
         {/* Accueil */}
         <button
           onClick={() => handleTabClick("home")}
-          className={`flex flex-col items-center justify-center py-1 px-3 rounded-full transition-all duration-200 ${
-            activeTab === "home"
+          className={`flex flex-col items-center justify-center py-1 px-3 rounded-full transition-all duration-200 ${activeTab === "home"
               ? "bg-[#0f172a] text-white shadow-sm"
               : "text-[#475569] hover:text-[#0f172a]"
-          }`}
+            }`}
           aria-label="Accueil"
         >
           <IconHome className="w-4 h-4" />
@@ -65,11 +63,10 @@ export default function MobileBottomNav({
         {/* Services */}
         <button
           onClick={() => handleTabClick("services")}
-          className={`flex flex-col items-center justify-center py-1 px-3 rounded-full transition-all duration-200 ${
-            activeTab === "services"
+          className={`flex flex-col items-center justify-center py-1 px-3 rounded-full transition-all duration-200 ${activeTab === "services"
               ? "bg-[#0f172a] text-white shadow-sm"
               : "text-[#475569] hover:text-[#0f172a]"
-          }`}
+            }`}
           aria-label="Services"
         >
           <IconGrid className="w-4 h-4" />
@@ -79,11 +76,10 @@ export default function MobileBottomNav({
         {/* Réalisations */}
         <button
           onClick={() => handleTabClick("creations")}
-          className={`flex flex-col items-center justify-center py-1 px-3 rounded-full transition-all duration-200 ${
-            activeTab === "creations"
+          className={`flex flex-col items-center justify-center py-1 px-3 rounded-full transition-all duration-200 ${activeTab === "creations"
               ? "bg-[#0f172a] text-white shadow-sm"
               : "text-[#475569] hover:text-[#0f172a]"
-          }`}
+            }`}
           aria-label="Réalisations"
         >
           <IconLayers className="w-4 h-4" />
@@ -105,11 +101,10 @@ export default function MobileBottomNav({
         {/* Contact CTA */}
         <button
           onClick={() => handleTabClick("contact")}
-          className={`flex flex-col items-center justify-center py-1 px-3.5 rounded-full transition-all duration-200 ${
-            activeTab === "contact"
+          className={`flex flex-col items-center justify-center py-1 px-3.5 rounded-full transition-all duration-200 ${activeTab === "contact"
               ? "bg-gradient-to-r from-[#b13257] to-[#78377e] text-white shadow-md"
               : "bg-[#b13257]/10 text-[#b13257] hover:bg-[#b13257]/20"
-          }`}
+            }`}
           aria-label="Contact"
         >
           <IconMessage className="w-4 h-4" />

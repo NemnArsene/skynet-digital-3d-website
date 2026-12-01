@@ -1,8 +1,7 @@
 "use client";
 
-import React from "react";
 import Image from "next/image";
-import { IconBot, IconCheck, IconArrowRight, IconSparkles, IconUsers, IconPhone, IconWhatsapp } from "./Icons";
+import { IconCheck, IconSparkles, IconPhone, IconWhatsapp } from "./Icons";
 import SectionTitleSlide from "./SectionTitleSlide";
 
 export default function TrainingSection() {
@@ -53,7 +52,7 @@ export default function TrainingSection() {
 
   return (
     <section id="formations" className="relative w-full bg-white text-[#0f172a] overflow-hidden border-t border-slate-200 selection:bg-[#b13257]/20 selection:text-[#0f172a]">
-      
+
       {/* ======================================================== */}
       {/* 1. CINEMATIC TITLE SLIDE (Diaporama plein écran)          */}
       {/* ======================================================== */}
@@ -78,7 +77,7 @@ export default function TrainingSection() {
       {/* 2. CINEMATIC CONTENT ARRIVAL (Parallax Layout)           */}
       {/* ======================================================== */}
       <div className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-12 xl:px-16 max-w-7xl mx-auto">
-        
+
         {/* Content Layout: Official Flyer Spotlight + 3 Modules */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-16">
           {/* Left Column: Official Training Flyer Showcase */}
@@ -91,7 +90,7 @@ export default function TrainingSection() {
                 className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
                 sizes="(max-width: 768px) 100vw, 40vw"
               />
-              
+
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none" />
 
               <div className="absolute bottom-6 left-6 right-6 flex flex-col gap-2">

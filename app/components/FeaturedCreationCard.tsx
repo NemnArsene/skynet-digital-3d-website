@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { IconChevronLeft, IconChevronRight, IconArrowRight } from "./Icons";
 
@@ -125,11 +125,10 @@ export default function FeaturedCreationCard({ onInspectPrompt }: FeaturedCreati
               <button
                 key={i}
                 onClick={() => setCurrentIndex(i)}
-                className={`h-1 rounded-full transition-all duration-300 ${
-                  i === currentIndex
+                className={`h-1 rounded-full transition-all duration-300 ${i === currentIndex
                     ? "w-5 bg-gradient-to-r from-[#b13257] via-[#78377e] to-[#3341ab]"
                     : "w-1.5 bg-slate-300 hover:bg-slate-400"
-                }`}
+                  }`}
                 aria-label={`Aller au projet ${i + 1}`}
               />
             ))}

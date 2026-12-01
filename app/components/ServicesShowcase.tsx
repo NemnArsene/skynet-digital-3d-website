@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   IconChart,
   IconFileText,
@@ -169,8 +169,8 @@ export default function ServicesShowcase({
     progress < 0.32
       ? Math.max(0, Math.min(1, (progress - 0.22) / 0.10))
       : progress > 0.58
-      ? Math.max(0, Math.min(1, 1 - (progress - 0.58) / 0.08))
-      : 1;
+        ? Math.max(0, Math.min(1, 1 - (progress - 0.58) / 0.08))
+        : 1;
 
   if (!isVisible || opacity <= 0) return null;
 
@@ -322,11 +322,10 @@ export default function ServicesShowcase({
               {/* Floating Service Badge */}
               <button
                 onClick={() => setActiveService(service)}
-                className={`group relative flex items-center gap-2.5 px-3.5 py-2 rounded-2xl transition-all duration-300 shadow-2xl backdrop-blur-xl ${
-                  isHovered
+                className={`group relative flex items-center gap-2.5 px-3.5 py-2 rounded-2xl transition-all duration-300 shadow-2xl backdrop-blur-xl ${isHovered
                     ? "bg-[#0f121d] border-2 border-[#b13257] scale-110 shadow-[0_10px_35px_rgba(177,50,87,0.45)]"
                     : "bg-[#0f121d]/90 border border-white/25 hover:border-white/50"
-                }`}
+                  }`}
               >
                 {/* Number Badge */}
                 <div

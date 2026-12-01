@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
+import { useState } from "react";
 import {
   IconHome,
   IconGrid,
@@ -9,7 +8,6 @@ import {
   IconHeart,
   IconBuilding,
   IconMessage,
-  IconPlay,
   IconFacebook,
   IconWhatsapp,
   IconPhone,
@@ -123,11 +121,10 @@ export default function VerticalDock({
               <button
                 type="button"
                 onClick={() => handleNavClick(item.id)}
-                className={`relative w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer ${
-                  isActive
+                className={`relative w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer ${isActive
                     ? "bg-[#0f172a] text-white shadow-md scale-105"
                     : "text-[#475569] hover:text-[#0f172a] hover:bg-slate-100"
-                }`}
+                  }`}
                 aria-label={item.label}
               >
                 <Icon className="w-[18px] h-[18px] transition-transform group-hover:scale-110" />

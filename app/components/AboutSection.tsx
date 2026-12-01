@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import Image from "next/image";
 import { IconCheck, IconBuilding, IconUsers, IconGlobe, IconSparkles } from "./Icons";
 import SectionTitleSlide from "./SectionTitleSlide";
@@ -65,7 +64,7 @@ export default function AboutSection() {
       {/* 2. CINEMATIC CONTENT ARRIVAL (Stats, Values & Roadmap)    */}
       {/* ======================================================== */}
       <div className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-12 xl:px-16 max-w-7xl mx-auto">
-        
+
         {/* Stats Grid en Cartes Blanches */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-20">
           {stats.map((s, i) => (

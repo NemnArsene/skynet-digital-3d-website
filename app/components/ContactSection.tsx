@@ -1,14 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import {
   IconPhone,
   IconWhatsapp,
   IconFacebook,
   IconArrowRight,
   IconCheck,
-  IconSparkles,
 } from "./Icons";
 import SectionTitleSlide from "./SectionTitleSlide";
 
@@ -53,7 +51,7 @@ export default function ContactSection() {
 
   return (
     <section id="contact" className="relative w-full bg-white text-[#0f172a] overflow-hidden border-t border-slate-200 selection:bg-[#b13257]/20 selection:text-[#0f172a]">
-      
+
       {/* ======================================================== */}
       {/* 1. CINEMATIC TITLE SLIDE (Diaporama plein écran)          */}
       {/* ======================================================== */}
@@ -78,12 +76,12 @@ export default function ContactSection() {
       {/* 2. CINEMATIC CONTENT ARRIVAL (Direct Channels & Form)    */}
       {/* ======================================================== */}
       <div className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-12 xl:px-16 max-w-7xl mx-auto">
-        
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          
+
           {/* Left Column: Direct Call & Agency Contacts */}
           <div className="lg:col-span-5 flex flex-col gap-6">
-            
+
             {/* Direct Call Card */}
             <div className="relative rounded-[32px] bg-gradient-to-br from-emerald-50 via-white to-teal-50/50 border border-emerald-200/90 p-6 sm:p-8 shadow-[0_20px_50px_rgba(16,185,129,0.12)] overflow-hidden group">
               <div className="flex items-center gap-3 mb-4">
@@ -191,7 +189,7 @@ export default function ContactSection() {
           {/* Right Column: Project Brief Form */}
           <div className="lg:col-span-7">
             <div className="rounded-[32px] bg-white border border-slate-200/90 p-6 sm:p-10 shadow-[0_20px_60px_rgba(15,23,42,0.08)] relative">
-              
+
               {submitted ? (
                 <div className="py-12 flex flex-col items-center text-center gap-4">
                   <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center border border-emerald-200">
@@ -278,11 +276,10 @@ export default function ContactSection() {
                           type="button"
                           key={srv}
                           onClick={() => setFormData({ ...formData, service: srv })}
-                          className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer ${
-                            formData.service === srv
+                          className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer ${formData.service === srv
                               ? "bg-[#0f172a] text-white shadow-sm border-transparent"
                               : "bg-slate-100 text-[#475569] hover:text-[#0f172a] border border-slate-200"
-                          }`}
+                            }`}
                         >
                           {srv}
                         </button>
@@ -301,11 +298,10 @@ export default function ContactSection() {
                           type="button"
                           key={bg}
                           onClick={() => setFormData({ ...formData, budget: bg })}
-                          className={`p-2.5 rounded-xl text-[11px] font-medium text-center transition-all cursor-pointer ${
-                            formData.budget === bg
+                          className={`p-2.5 rounded-xl text-[11px] font-medium text-center transition-all cursor-pointer ${formData.budget === bg
                               ? "bg-[#0f172a] text-white font-bold shadow-sm"
                               : "bg-slate-100 text-[#475569] hover:text-[#0f172a] border border-slate-200"
-                          }`}
+                            }`}
                         >
                           {bg}
                         </button>

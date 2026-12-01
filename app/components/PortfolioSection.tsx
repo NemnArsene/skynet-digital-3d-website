@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useRef, useMemo } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import Image from "next/image";
 import {
   IconChevronLeft,
@@ -531,13 +531,11 @@ export default function PortfolioSection() {
           priority
           unoptimized
           sizes="100vw"
-          className={`object-cover ${
-            isTextHidden ? "object-center" : "object-right-top sm:object-right"
-          } transition-all ${
-            isWhiteFlashing
+          className={`object-cover ${isTextHidden ? "object-center" : "object-right-top sm:object-right"
+            } transition-all ${isWhiteFlashing
               ? "brightness-[250%] contrast-[70%] scale-105 duration-250 ease-in"
               : "brightness-100 contrast-100 scale-100 duration-700 ease-out"
-          }`}
+            }`}
         />
 
         {/* Dégradé doux inférieur pour les commandes de navigation */}
@@ -553,11 +551,10 @@ export default function PortfolioSection() {
       {/*  image, comme quand on monte et descend la luminosité)   */}
       {/* ======================================================== */}
       <div
-        className={`absolute inset-0 z-30 pointer-events-none transition-all ${
-          isWhiteFlashing
+        className={`absolute inset-0 z-30 pointer-events-none transition-all ${isWhiteFlashing
             ? "opacity-95 bg-white backdrop-blur-[3px] duration-250 ease-in"
             : "opacity-0 bg-transparent duration-600 ease-out"
-        }`}
+          }`}
       />
 
       {/* ======================================================== */}
@@ -565,11 +562,10 @@ export default function PortfolioSection() {
       {/* ======================================================== */}
       {projectingProject && (
         <div
-          className={`absolute z-40 pointer-events-none transition-all duration-500 ease-out ${
-            isCardsSliding
+          className={`absolute z-40 pointer-events-none transition-all duration-500 ease-out ${isCardsSliding
               ? "scale-150 -translate-x-36 -translate-y-16 opacity-0"
               : "scale-100 translate-x-0 translate-y-0 opacity-100"
-          }`}
+            }`}
           style={{
             right: "240px",
             bottom: "120px",
@@ -614,11 +610,10 @@ export default function PortfolioSection() {
                   setActiveProjectIndex(0);
                   setTimerProgress(0);
                 }}
-                className={`px-3 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${
-                  isActive
+                className={`px-3 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${isActive
                     ? "bg-gradient-to-r from-[#ff6b35] to-[#b13257] text-white shadow-md scale-102"
                     : "text-white/75 hover:text-white hover:bg-white/10"
-                }`}
+                  }`}
               >
                 {cat.label}
               </button>
@@ -659,16 +654,15 @@ export default function PortfolioSection() {
       {/* 3. MILIEU DU SLIDE : TEXTE PROTÉGÉ & PETITS CADRES DYN   */}
       {/* ======================================================== */}
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 items-end my-auto py-2 sm:py-3 flex-1 min-h-0">
-        
+
         {/* Colonne Gauche : Panneau Sombre Isolé pour éliminer tout conflit texte-sur-texte */}
         <div
-          className={`lg:col-span-6 xl:col-span-5 flex flex-col justify-end transition-all duration-500 ease-out ${
-            isTextHidden
+          className={`lg:col-span-6 xl:col-span-5 flex flex-col justify-end transition-all duration-500 ease-out ${isTextHidden
               ? "opacity-0 -translate-x-12 pointer-events-none"
               : isWhiteFlashing
-              ? "opacity-20 translate-y-2"
-              : "opacity-100 translate-x-0 translate-y-0"
-          }`}
+                ? "opacity-20 translate-y-2"
+                : "opacity-100 translate-x-0 translate-y-0"
+            }`}
         >
           {/* PANNEAU DE PROTECTION TEXTUELLE LUXE : Fond sombre opaque pour éliminer tout conflit texte-sur-texte */}
           <div className="bg-[#07060b]/92 backdrop-blur-3xl border border-white/20 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-7 shadow-[0_25px_70px_rgba(0,0,0,0.85)] flex flex-col gap-2.5 sm:gap-3 max-w-xl">
@@ -745,7 +739,7 @@ export default function PortfolioSection() {
         {/* AUCUN CADRE COUPÉ : Padding de sécurité sur les bords !  */}
         {/* ======================================================== */}
         <div className="lg:col-span-6 xl:col-span-7 flex flex-col items-end justify-between gap-3 pt-4 lg:pt-0">
-          
+
           {/* Bouton Agrandir l'interface au-dessus de la zone découverte */}
           {!isTextHidden && (
             <button
@@ -763,14 +757,13 @@ export default function PortfolioSection() {
           )}
 
           <div className="relative w-full max-w-[560px] p-3 sm:p-4 overflow-hidden rounded-3xl mr-0 sm:mr-2 lg:mr-4">
-            
+
             {/* Piste de défilement mécanique des cartes */}
             <div
-              className={`flex items-center gap-3 sm:gap-4 transition-transform ${
-                isCardsSliding
+              className={`flex items-center gap-3 sm:gap-4 transition-transform ${isCardsSliding
                   ? "duration-500 ease-in-out -translate-x-[calc(125px+12px)] sm:-translate-x-[calc(155px+16px)] lg:-translate-x-[calc(170px+16px)]"
                   : "duration-0 translate-x-0"
-              }`}
+                }`}
             >
               {cardQueue.map((project, idx) => {
                 const isFirst = idx === 0;
@@ -786,11 +779,10 @@ export default function PortfolioSection() {
                         triggerProjectTransition(project);
                       }
                     }}
-                    className={`group relative shrink-0 w-[125px] sm:w-[155px] lg:w-[170px] aspect-[9/13] rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer shadow-2xl text-left box-border transition-all duration-300 ${
-                      isFirst
+                    className={`group relative shrink-0 w-[125px] sm:w-[155px] lg:w-[170px] aspect-[9/13] rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer shadow-2xl text-left box-border transition-all duration-300 ${isFirst
                         ? "border-2 border-[#ff814c] ring-2 ring-[#ff814c]/50 scale-102 shadow-[0_0_25px_rgba(255,107,53,0.35)]"
                         : "border-2 border-white/35 hover:border-white/70 opacity-90 hover:opacity-100 hover:scale-102"
-                    }`}
+                      }`}
                     style={{ boxSizing: "border-box" }}
                   >
                     {/* Miniature Haute Définition du Projet */}
@@ -846,7 +838,7 @@ export default function PortfolioSection() {
       {/* 4. BAS DU SLIDE : CONTRÔLES, BARRE DE TEMPO & NUMÉRO     */}
       {/* ======================================================== */}
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pt-2.5 sm:pt-3 border-t border-white/15 shrink-0">
-        
+
         {/* Boutons Précédent & Suivant */}
         <div className="flex items-center gap-2">
           <button
@@ -1000,11 +992,10 @@ export default function PortfolioSection() {
                       key={sIdx}
                       type="button"
                       onClick={() => setGalleryScreenIndex(sIdx)}
-                      className={`relative shrink-0 w-16 sm:w-20 aspect-[16/10] rounded-lg overflow-hidden border transition-all cursor-pointer ${
-                        isSelected
+                      className={`relative shrink-0 w-16 sm:w-20 aspect-[16/10] rounded-lg overflow-hidden border transition-all cursor-pointer ${isSelected
                           ? "border-[#ff814c] ring-2 ring-[#ff814c]/50 scale-105"
                           : "border-white/20 hover:border-white/50 opacity-60 hover:opacity-100"
-                      }`}
+                        }`}
                     >
                       <Image
                         src={screen.image}
