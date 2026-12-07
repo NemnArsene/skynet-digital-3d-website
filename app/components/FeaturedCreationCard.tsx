@@ -58,10 +58,10 @@ export default function FeaturedCreationCard({ onInspectPrompt }: FeaturedCreati
   };
 
   return (
-    <div className="relative bg-white/90 backdrop-blur-2xl rounded-[28px] p-3.5 sm:p-4 flex flex-col sm:flex-row items-center gap-3.5 shadow-[0_15px_40px_rgba(0,0,0,0.12)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.18)] transition-all duration-300 w-full min-h-[158px]">
+    <div className="relative bg-white/90 backdrop-blur-2xl rounded-[24px] sm:rounded-[28px] p-3 sm:p-4 flex flex-row items-center gap-3 sm:gap-3.5 shadow-[0_15px_40px_rgba(0,0,0,0.12)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.18)] transition-all duration-300 w-full min-h-[122px] sm:min-h-[158px]">
       {/* Vignette Visuelle Compacte */}
       <div
-        className="relative w-full sm:w-28 sm:h-28 md:w-32 md:h-32 h-36 rounded-2xl overflow-hidden shrink-0 group bg-[#110e1c] shadow-md"
+        className="relative w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-2xl overflow-hidden shrink-0 group bg-[#110e1c] shadow-md"
         style={{ position: "relative" }}
       >
         <Image
@@ -74,7 +74,7 @@ export default function FeaturedCreationCard({ onInspectPrompt }: FeaturedCreati
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 
         {/* Badge sur l'image */}
-        <span className="absolute top-1.5 left-1.5 text-[9px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-md text-white/95">
+        <span className="absolute top-1.5 left-1.5 text-[8px] sm:text-[9px] font-bold tracking-wider uppercase px-1.5 sm:px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-md text-white/95 max-w-[calc(100%-12px)] truncate">
           {current.tag}
         </span>
 

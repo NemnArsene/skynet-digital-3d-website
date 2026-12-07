@@ -101,7 +101,7 @@ function HeroContent() {
   const areBottomCardsVisible = bottomCardsOpacity > 0;
 
   return (
-    <section className="relative w-full h-full flex flex-col justify-between py-4 sm:py-5 px-3 sm:px-6 lg:px-12 xl:px-16 selection:bg-[#b13257]/40 selection:text-white">
+    <section className="relative w-full h-full flex flex-col justify-start sm:justify-between py-3 sm:py-5 px-3 sm:px-6 lg:px-12 xl:px-16 selection:bg-[#b13257]/40 selection:text-white">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed top-5 right-5 z-50 flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0f172a] border border-white/20 text-white text-xs shadow-2xl animate-in slide-in-from-top-4">
@@ -118,7 +118,7 @@ function HeroContent() {
       {/* 1. TOP NAVIGATION BAR (High Contrast, Refined Glass)     */}
       {/* ======================================================== */}
       <header
-        className={`w-full flex items-center justify-between gap-3 z-40 pb-3 sm:pb-4 transition-all duration-700 ease-out ${isIntroReady ? "translate-y-0 opacity-100" : "-translate-y-12 opacity-0 pointer-events-none"
+        className={`w-full flex items-center justify-between gap-3 z-40 pb-2 sm:pb-4 transition-all duration-700 ease-out ${isIntroReady ? "translate-y-0 opacity-100" : "-translate-y-12 opacity-0 pointer-events-none"
           }`}
       >
         {/* Left: Brand Identity with official 3D S Ribbon Logo */}
@@ -260,7 +260,7 @@ function HeroContent() {
       {/* 2. MAIN HERO BODY                                        */}
       {/* Positionné directement à côté du dock latéral            */}
       {/* ======================================================== */}
-      <div className="relative flex-1 flex flex-col lg:flex-row items-center justify-between gap-6 z-20 my-auto py-2 lg:pl-20 xl:pl-24">
+      <div className="relative flex-none sm:flex-1 flex flex-col lg:flex-row items-start lg:items-center justify-start lg:justify-between gap-4 sm:gap-6 z-20 sm:my-auto py-1 sm:py-2 lg:pl-20 xl:pl-24">
         {/* Hero Text */}
         <div
           className={`max-w-xl xl:max-w-2xl flex flex-col justify-center transition-all duration-300 ${!isHeroTextVisible ? "pointer-events-none" : ""
@@ -270,9 +270,9 @@ function HeroContent() {
             transform: `translate3d(0, ${scrollProgress * -50}px, 0)`,
           }}
         >
-          {/* Badge officiel - Vient de la GAUCHE */}
+          {/* Badge officiel - Masqué sur mobile pour remonter les blocs */}
           <div
-            className={`inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#0f172a]/10 backdrop-blur-md mb-4 sm:mb-5 w-fit shadow-sm transition-all duration-700 delay-100 ease-out ${isIntroReady ? "translate-x-0 opacity-100" : "-translate-x-20 opacity-0"
+            className={`hidden sm:inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#0f172a]/10 backdrop-blur-md mb-4 sm:mb-5 w-fit shadow-sm transition-all duration-700 delay-100 ease-out ${isIntroReady ? "translate-x-0 opacity-100" : "-translate-x-20 opacity-0"
               }`}
           >
             <span className="w-2 h-2 rounded-full bg-[#b13257] shadow-[0_0_8px_#b13257]" />
@@ -294,7 +294,7 @@ function HeroContent() {
 
           {/* Description concise officielle - Vient du BAS */}
           <p
-            className={`text-sm sm:text-base md:text-lg text-[#334155] font-normal leading-relaxed max-w-xl mb-6 sm:mb-7 transition-all duration-800 delay-300 ease-out ${isIntroReady ? "translate-y-0 opacity-100" : "translate-y-14 opacity-0"
+            className={`text-sm sm:text-base md:text-lg text-white sm:text-[#334155] drop-shadow-sm sm:drop-shadow-none font-normal leading-relaxed max-w-xl mb-6 sm:mb-7 transition-all duration-800 delay-300 ease-out ${isIntroReady ? "translate-y-0 opacity-100" : "translate-y-14 opacity-0"
               }`}
           >
             De la conception à la réalisation, nous donnons vie à vos projets
@@ -322,10 +322,10 @@ function HeroContent() {
               <IconArrowRight className="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
 
-            {/* Secondary CTA: Découvrir nos services (High-contrast glass) */}
+            {/* Secondary CTA: Masqué sur mobile pour remonter les projets réalisés */}
             <button
               onClick={() => setIsShowreelOpen(true)}
-              className="group inline-flex items-center gap-2.5 sm:gap-3 text-[#0f172a] hover:text-[#b13257] transition-colors"
+              className="hidden sm:inline-flex group items-center gap-2.5 sm:gap-3 text-[#0f172a] hover:text-[#b13257] transition-colors"
             >
               <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 border border-[#0f172a]/15 flex items-center justify-center group-hover:scale-110 group-hover:border-[#b13257]/40 transition-all shadow-md backdrop-blur-md">
                 <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#0f172a]/10 group-hover:bg-[#b13257] flex items-center justify-center transition-colors">
@@ -365,7 +365,7 @@ function HeroContent() {
       {/* 12 Colonnes : Card 1 (5 cols), Card 2 (4 cols), Card 3 (3 cols élargie de 50%) */}
       {/* ======================================================== */}
       <footer
-        className={`w-full pt-2 sm:pt-3 z-20 transition-all duration-900 delay-500 ease-out pb-20 lg:pb-12 flex justify-center ${isIntroReady ? "translate-y-0 opacity-100" : "translate-y-28 opacity-0"
+        className={`w-full mt-2 sm:mt-0 pt-1 sm:pt-3 z-20 transition-all duration-900 delay-500 ease-out pb-20 lg:pb-12 flex justify-center ${isIntroReady ? "translate-y-0 opacity-100" : "translate-y-28 opacity-0"
           } ${!areBottomCardsVisible ? "pointer-events-none hidden" : ""}`}
         style={{
           opacity: isIntroReady ? bottomCardsOpacity : 0,
@@ -374,20 +374,20 @@ function HeroContent() {
       >
         {/* Cartes alignées sur la ligne du bas (items-end), réparties sur 12 colonnes avec Card 3 élargie à 3 colonnes */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5 sm:gap-4 items-end w-full max-w-[1240px] mx-auto px-2 sm:px-4">
-          {/* Carte 1: Projet à la une (5 colonnes) */}
-          <div className="lg:col-span-5 flex">
+          {/* Carte 1: Projet à la une (1er sur mobile et sur desktop) */}
+          <div className="order-1 lg:order-1 lg:col-span-5 flex">
             <FeaturedCreationCard
               onInspectPrompt={(item) => setSelectedPromptItem(item)}
             />
           </div>
 
-          {/* Carte 2: Métriques clés Skynet Digital (4 colonnes, hauteur 70% de la 1ère carte) */}
-          <div className="lg:col-span-4 flex items-end">
+          {/* Carte 2: Métriques clés Skynet Digital (en dernier sur mobile, 2ème sur desktop) */}
+          <div className="order-3 lg:order-2 lg:col-span-4 flex items-end">
             <StatsCard />
           </div>
 
-          {/* Carte 3: Démarrer un projet rapide (3 colonnes — élargie de 50% !) */}
-          <div className="lg:col-span-3 flex items-end md:col-span-2 lg:col-span-3">
+          {/* Carte 3: Démarrer un projet rapide (2ème sur mobile, 3ème sur desktop) */}
+          <div className="order-2 lg:order-3 lg:col-span-3 flex items-end md:col-span-2 lg:col-span-3">
             <QuickPromptCard
               onGenerate={(prompt) => {
                 showToast(`Demande reçue : "${prompt.slice(0, 28)}..."`);
